@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LD2410 Tuner</title>
+<style>
+  :root{--primary-text-color:#212121;--secondary-text-color:#727272;--primary-background-color:#fafafa;
+    --card-background-color:#fff;--secondary-background-color:#e5e5e5;--divider-color:rgba(0,0,0,.12);
+    --primary-color:#03a9f4;--warning-color:#ffa600}
+  html,body{margin:0;background:var(--primary-background-color);color:var(--primary-text-color);
+    font-family:Roboto,"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:16px 12px 40px}
+  ha-card{display:block;background:var(--ha-card-background,var(--card-background-color));
+    border-radius:var(--ha-card-border-radius,12px);box-shadow:var(--ha-card-box-shadow,0 1px 3px rgba(0,0,0,.15));
+    border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,var(--divider-color))}
+  .msg{background:var(--card-background-color);border-radius:12px;padding:20px;line-height:1.5}
+  .msg h2{margin:0 0 8px;font-size:20px}
+  .foot{margin-top:14px;font-size:13px;color:var(--secondary-text-color);text-align:center}
+  .foot a{color:var(--primary-color)}
+</style>
+</head>
+<body>
+<main>
+  <div id="slot"><div class="msg"><h2>Connecting to Home Assistant…</h2>If this stays here, reload the page.</div></div>
+  <div class="foot">LD2410 Tuner app v1.0.0 by <a href="https://bobnode.com.au/ld2410-tuner/" target="_blank" rel="noopener">Bobnode</a> ·
+    <a href="https://bobnode.com.au/sensenode/?ref=tuner-app" target="_blank" rel="noopener">Get a SenseNode</a></div>
+</main>
+<script src="ld2410-tuner-card.js"></script>
+<script>
+{
+  // The app page opens inside Home Assistant (same address), so it can use the
+  // logged-in Home Assistant connection of the page around it. No token needed.
+  const VARS = ['--primary-text-color','--secondary-text-color','--primary-background-color','--card-background-color',
+    '--secondary-background-color','--divider-color','--primary-color','--accent-color','--warning-color','--error-color',
+    '--success-color','--ha-card-background','--ha-card-border-radius','--ha-card-box-shadow','--ha-card-border-color',
+    '--ha-card-border-width','--rgb-primary-text-color','--state-icon-color','--paper-font-body1_-_font-family'];
+  const slot = document.getElementById('slot');
+  let card = null, lastHass = null, tries = 0;
+
+  function haRoot() {
+    try { return window.parent.document.querySelector('home-assistant'); } catch (e) { return null; }
+  }
+  function copyTheme(root) {
+    try {
+      const cs = window.parent.getComputedStyle(root);
+      for (const v of VARS) { const x = cs.getPropertyValue(v); if (x) document.documentElement.style.setProperty(v, x.trim()); }
+    } catch (e) {}
+  }
+  function tick() {
+    const root = haRoot();
+    const hass = root && root.hass;
+    if (!hass) {
+      if (++tries === 20) slot.innerHTML = '<div class="msg"><h2>Can\u2019t reach Home Assistant</h2>Open this app from the Home Assistant sidebar (LD2410 Tuner), not in a separate browser tab.</div>';
+      return;
+    }
+    if (!card) {
+      copyTheme(root);
+      card = document.createElement('ld2410-tuner-card');
+      card.setConfig({ entity: '', margin: 10, min_threshold: 15, record_seconds: 60 });
+      slot.replaceChildren(card);
+      setInterval(() => copyTheme(root), 5000);
+    }
+    if (hass !== lastHass) { lastHass = hass; card.hass = hass; }
+  }
+  tick();
+  setInterval(tick, 300);
+}
+</script>
+</body>
+</html>
