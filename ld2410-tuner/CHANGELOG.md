@@ -1,3 +1,6 @@
+## 1.1.2
+- Tuner v2.2.0: a ? help button that explains every part and how to use it, an (i) next to Load, and in simple mode a note when the radar sees nobody.
+
 ## 1.1.1
 - Fix: the app could keep serving the old tuner (v2.0.0) from the Docker or browser cache. Each release now fetches its own tuner version.
 
