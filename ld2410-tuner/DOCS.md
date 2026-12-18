@@ -11,8 +11,14 @@ Tune your LD2410 radar zone by zone. Full guide with pictures: https://bobnode.c
 6. Turn engineering mode off when you're done. You can stop this app too; the settings stay in the sensor.
 
 ## What your sensor needs
-ESPHome `ld2410` with the g0–g8 move/still **threshold** numbers, the g0–g8 move/still **energy** sensors
-(not `internal: true`) and the **engineering mode** switch. Every SenseNode is set up this way.
+Any ESPHome `ld2410` sensor works, with no code changes. The tuner needs the g0–g8 move/still **threshold** numbers
+(ESPHome makes these by default).
+
+- **Simple mode** (most setups): the tuner shows what the radar detects and in which zone, from the moving/still
+  energy and distance sensors. Record the empty room, press **Apply suggested**, and repeat until nothing triggers.
+- **Full mode**: add the g0–g8 move/still **energy** sensors (not `internal: true`) and the **engineering mode**
+  switch, and you get live noise bars in every zone at once. Every SenseNode is set up this way.
+  Guide: https://bobnode.com.au/ld2410-tuner/#make-ready
 
 Tip: keep the energy sensors out of the database:
 ```yaml
