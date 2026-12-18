@@ -1,3 +1,6 @@
+## 1.1.1
+- Fix: the app could keep serving the old tuner (v2.0.0) from the Docker or browser cache. Each release now fetches its own tuner version.
+
 ## 1.1.0
 - Simple mode: works with any ESPHome LD2410, no code changes. Without the g0-g8 energy sensors the tuner builds the zone bars from the overall moving/still energy + distance, and Auto-tune raises the zones that trigger in an empty room (card v2.1.0).
 
