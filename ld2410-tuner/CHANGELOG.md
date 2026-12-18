@@ -1,3 +1,7 @@
+## 1.1.3
+- Tuner v2.3.0: colour key under the radar picture (quiet / close to triggering / triggering / no signal / someone detected), and a "Questions or ideas?" link to bobnode.com.au.
+- The tuner and app versions are now stamped into the start page when the app is built, so an update can never show an old tuner.
+
 ## 1.1.2
 - Tuner v2.2.0: a ? help button that explains every part and how to use it, an (i) next to Load, and in simple mode a note when the radar sees nobody.
 
